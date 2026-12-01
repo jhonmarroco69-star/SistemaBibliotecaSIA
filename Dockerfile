@@ -1,26 +1,22 @@
 
-# Paso 1: Compilar la aplicación utilizando Apache Ant y JDK 17
-FROM eclipse-temurin:17-jdk AS builder
+# Etapa 1: Compilar la aplicación con Tomcat y Ant
+FROM tomcat:10.1-jdk17-temurin AS builder
 
-# Instalar Apache Ant
 RUN apt-get update && apt-get install -y ant \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
-# Copiar el proyecto completo
 COPY . .
 
-# Compilar y generar el archivo WAR
-RUN ant clean dist
+# Configurar la ruta de Tomcat para NetBeans y Ant
+RUN ant -Dj2ee.server.home=/usr/local/tomcat clean dist
 
-# Paso 2: Servidor Apache Tomcat 10.1
+# Etapa 2: Ejecutar la aplicación
 FROM tomcat:10.1-jdk17-temurin
 
-# Limpiar aplicaciones predeterminadas
 RUN rm -rf /usr/local/tomcat/webapps/*
 
-# Copiar el WAR generado por NetBeans/Ant
 COPY --from=builder /app/dist/SistemaBibliotecaSIA.war /usr/local/tomcat/webapps/ROOT.war
 
 EXPOSE 8080
