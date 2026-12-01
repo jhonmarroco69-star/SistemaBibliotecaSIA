@@ -98,14 +98,35 @@
 
         <% if (nombreUsuario != null) { %>
 
-            <div class="welcome">
-                <h2>¡Bienvenido, ${sessionScope.nombreUsuario}!</h2>
+            
+<div class="welcome">
+    <h2>¡Bienvenido, ${sessionScope.nombreUsuario}!</h2>
 
-                <p>
-                    Has iniciado sesión correctamente.
-                    Ya puedes acceder a la plataforma académica.
-                </p>
-            </div>
+    <p>
+        Has iniciado sesión correctamente.
+        Ya puedes acceder a la plataforma académica.
+    </p>
+
+    <form action="${pageContext.request.contextPath}/CerrarSesionServlet"
+          method="POST"
+          style="margin-top: 25px;">
+
+        <button type="submit"
+                style="background: #c0392b;
+                       color: white;
+                       padding: 14px 25px;
+                       border: none;
+                       border-radius: 7px;
+                       font-weight: bold;
+                       cursor: pointer;">
+
+            Cerrar Sesión
+
+        </button>
+
+    </form>
+</div>
+
 
         <% } else { %>
 
