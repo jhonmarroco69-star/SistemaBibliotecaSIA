@@ -1,0 +1,10 @@
+/build/
+/dist/
+/nbproject/private/
+/certificados/
+*.pem
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
