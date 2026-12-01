@@ -1,5 +1,8 @@
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%
+    String nombreUsuario = (String) session.getAttribute("nombreUsuario");
+%>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -69,6 +72,14 @@
             color: #163c59;
         }
 
+        .welcome {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e8f4f8;
+            border-radius: 10px;
+            color: #163c59;
+        }
+
         footer {
             margin-top: 35px;
             font-size: 13px;
@@ -85,25 +96,40 @@
 
         <h2>Sistema de Información Académica</h2>
 
-        <p>
-            Bienvenido a nuestra plataforma académica.
-            Acceda al sistema para gestionar su información
-            y consultar los cursos disponibles.
-        </p>
+        <% if (nombreUsuario != null) { %>
 
-        <div class="buttons">
+            <div class="welcome">
+                <h2>¡Bienvenido, ${sessionScope.nombreUsuario}!</h2>
 
-            <a class="btn login"
-               href="${pageContext.request.contextPath}/login.jsp">
-                Iniciar Sesión
-            </a>
+                <p>
+                    Has iniciado sesión correctamente.
+                    Ya puedes acceder a la plataforma académica.
+                </p>
+            </div>
 
-            <a class="btn register"
-               href="${pageContext.request.contextPath}/registro.jsp">
-                Crear Cuenta
-            </a>
+        <% } else { %>
 
-        </div>
+            <p>
+                Bienvenido a nuestra plataforma académica.
+                Acceda al sistema para gestionar su información
+                y consultar los cursos disponibles.
+            </p>
+
+            <div class="buttons">
+
+                <a class="btn login"
+                   href="${pageContext.request.contextPath}/login.jsp">
+                    Iniciar Sesión
+                </a>
+
+                <a class="btn register"
+                   href="${pageContext.request.contextPath}/registro.jsp">
+                    Crear Cuenta
+                </a>
+
+            </div>
+
+        <% } %>
 
         <footer>
             Sistema de Información Académica SIA
