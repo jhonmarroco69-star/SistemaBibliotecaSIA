@@ -10,7 +10,10 @@ WORKDIR /app
 COPY . .
 
 # Configurar la ruta de Tomcat para NetBeans y Ant
-RUN ant -Dj2ee.server.home=/usr/local/tomcat clean dist
+RUN ant \
+    -Dlibs.CopyLibs.classpath=/app/herramientas/org-netbeans-modules-java-j2seproject-copylibstask.jar \
+    -Dj2ee.server.home=/usr/local/tomcat \
+    clean dist
 
 # Etapa 2: Ejecutar la aplicación
 FROM tomcat:10.1-jdk17-temurin
