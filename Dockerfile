@@ -1,6 +1,6 @@
 
 # Etapa 1: Compilar la aplicación con Tomcat y Ant
-FROM tomcat:10.1-jdk17-temurin AS builder
+FROM tomcat:10.1-jdk21-temurin AS builder
 
 RUN apt-get update && apt-get install -y ant \
     && rm -rf /var/lib/apt/lists/*
